@@ -1,0 +1,69 @@
+### Pregunta 1: El Call Stack
+
+* **1.1.** ¿Qué es el **Call Stack** en JavaScript? Explícalo con una analogía del mundo real que facilite su comprensión.
+* **1.2.** ¿Qué significa el famoso error `Maximum call stack size exceeded` y cómo podrías provocarlo intencionalmente con un pequeño y simple fragmento de código? (Incluye el código de ejemplo).
+
+**[ESPACIO PARA TU RESPUESTA 1]**
+
+---**1.1** El Call Stack es una estructura interna del motor de JavaScript que se encarga de rastrear qué funciones se están ejecutando en cada momento . Dado que JavaScript es un lenguaje de un solo hilo —es decir, solo puede hacer una cosa a la vez— necesita una forma ordenada de gestionar el flujo de ejecución de las funciones. El Call Stack cumple ese rol: actúa como una lista organizada que siempre sabe qué función está en curso y a cuál debe regresar cuando termine .
+
+Una forma intuitiva de entenderlo es imaginar una pila de platos en una cafetería . Cada vez que llega un plato sucio, se coloca encima de los demás. Cuando es hora de secarlos, el trabajador siempre toma el plato de la cima , nunca uno del medio o de la base. Esto significa que el último plato en entrar es el primero en salir . De la misma manera, cada vez que una función se llama en JavaScript, se “apila” en la cima del Call Stack; cuando termina, se retira de la cima, y ​​el control regresa a la función que quedó justo debajo. Así, el Call Stack garantiza que la ejecución del programa avance de forma ordenada, predecible y sin perder el hilo de lo que estaba haciendo.
+
+**1.2** El error "Tamaño máximo de pila de llamadas excedido" ocurre cuando el Call Stack —esa estructura que JavaScript usa para llevar la cuenta de qué funciones se están ejecutando— se llena por completo y ya no puede aceptar más llamadas. Esto sucede porque JavaScript, al ser un lenguaje de un solo hilo, depende de esta pila para organizar el flujo de ejecución: cada función que se invoca se coloca en la cima, y ​​cuando termina, se retira, permitiendo que la función anterior continúe.
+
+Pero imagina que, en lugar de una pila ordenada de platos en una cafetería, cada vez que intentas secar un plato… ese plato genera otro plato idéntico que se apila inmediatamente encima del que acabas de tomar . No importa cuántos platos seques: por cada uno que quitas, aparece otro nuevo en la cima. La pila crece sin control, alcanza el techo, se vuelve inestable y, finalmente, todo se derrumba .
+
+Eso es exactamente lo que ocurre cuando una función se llama a sí misma una y otra vez sin una condición que la detenga: el Call Stack sigue acumulando instancias de esa función, una encima de otra, hasta que el motor de JavaScript —al detectar que ha alcanzado su límite de memoria asignado para la pila— interrumpe la ejecución y lanza el error "Maximum call stack size overed" .
+
+Este desbordamiento suele ser causado por una recursión infinita, como en este pequeño fragmento de código:
+
+function bucleInfinito() {
+  bucleInfinito(); // Se llama a sí misma sin condición de salida
+}
+
+bucleInfinito(); // ¡Esto hace que la pila crezca hasta colapsar!
+
+En este caso, nunca termina, así que nunca se desapila. El Call Stack se llena como una torre de platos que nunca deja de crecer… hasta que ya no cabe más.bucleInfinito()
+
+### Pregunta 2: Los Callbacks
+
+* **2.1.** ¿Qué es un **"callback"** en JavaScript? Explica con tus propias palabras para qué se utilizaban principalmente en el contexto asíncrono.
+* **2.2.** Investiga en internet sobre el término **"Callback Hell"** o **"Pyramid of Doom"**. Pega un ejemplo de código que lo ilustre y explica por qué esa estructura es problemática para la legibilidad y el mantenimiento del código a largo plazo.
+
+**[ESPACIO PARA TU RESPUESTA 2]**
+
+---
+
+### Pregunta 3: El Mundo de las APIs 
+
+* **3.1.** ¿Qué es una **API** ? Explícalo de forma sencilla, como si se lo estuvieras explicando a alguien que no es programador.
+* **3.2.** ¿Qué es una **API REST**? Describe brevemente sus características principales o principios.
+* **3.3.** ¿Qué es un **Endpoint**? En el contexto de la API de Rick and Morty (`https://rickandmortyapi.com/api/character/2`), ¿qué parte de la URL representa el endpoint y qué información específica esperarías obtener de él?
+* **3.4.** ¿Para qué sirve una herramienta como **Postman** o **Thunder Client** (la extensión de VS Code)? Describe su función principal en el desarrollo de software.
+* **3.5. Códigos de Estado HTTP:** Investiga y explica qué representa cada una de las siguientes familias de códigos de estado. Para cada familia, menciona al menos un ejemplo de código específico y lo que significa. 🆕
+    * **Codigos (100-199):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (200-299):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (300-399):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (400-499):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+    * **Codigos (500-599):** ¿Cuál es su propósito general?, ¿Qué indican este tipo de respuestas?
+
+**[ESPACIO PARA TU RESPUESTA 3]**
+
+---
+
+### Pregunta 4: Las Promesas (La solución elegante)
+
+* **4.1.** ¿Qué es una **Promesa (`Promise`)** en JavaScript? Describe detalladamente sus tres estados posibles: `pending`, `fulfilled` y `rejected`.
+* **4.2.** ¿Cómo resuelven las promesas el problema del "Callback Hell"? Explica el papel que juegan los métodos `.then()`, `.catch()` y `.finally()` en el manejo de una promesa.
+
+**[ESPACIO PARA TU RESPUESTA 4]**
+
+---
+
+### Pregunta 5: Async/Await (Azúcar sintáctico)
+
+* **5.1.** ¿Qué son las palabras clave **`async`** y **`await`**? ¿Qué problema vienen a solucionar o mejorar en comparación con el uso de `.then()` y `.catch()`?
+* **5.2.** A menudo se dice que `async/await` es "azúcar sintáctico" sobre las Promesas. ¿Qué significa esta afirmación? Explícalo con tus palabras.
+* **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
+
+**[ESPACIO PARA TU RESPUESTA 5]**
