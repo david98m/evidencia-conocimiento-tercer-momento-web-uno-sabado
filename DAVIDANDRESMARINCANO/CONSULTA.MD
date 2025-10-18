@@ -80,7 +80,69 @@ En esencia, el Callback Hell convierte lo que debería ser una secuencia lógica
 
 **[ESPACIO PARA TU RESPUESTA 3]**
 
----
+**3.1** Una API es como el menú de un restaurante: tú, como cliente, no entras a la cocina ni necesitas saber cómo se prepara la comida; simplemente eliges lo que quieres del menú, se lo pides al mesero, y él te trae el plato listo. De la misma forma, una API permite que un programa (como una app del clima en tu celular) le “pida” información o servicios a otro sistema (como un servidor meteorológico) sin tener que conocer cómo funciona internamente. La API define qué se puede pedir, cómo hacerlo y qué respuesta esperar, actuando como un intermediario confiable que hace posible que dos mundos distintos se comuniquen y trabajen juntos de forma ordenada, rápida y sin complicaciones.
+
+**3.2** Una API REST (o API RESTful) es un tipo de interfaz que permite a aplicaciones comunicarse entre sí siguiendo un conjunto de principios basados en el funcionamiento de la web. Se construye sobre el protocolo HTTP y usa sus métodos (como GET, POST, PUT y DELETE) para representar acciones sobre recursos —por ejemplo, obtener un usuario, crear un post, actualizar un perfil o eliminar un comentario—. Sus características principales son: ser stateless (cada solicitud del cliente al servidor debe contener toda la información necesaria, sin depender de lo que haya ocurrido antes), tener recursos identificados por URLs únicas (como /usuarios/123), usar los códigos de estado HTTP para indicar el resultado (por ejemplo, 200 para éxito, 404 si no se encuentra algo, 500 para errores del servidor), y devolver datos generalmente en formato JSON. Además, una API REST ideal es uniforme, cacheable y sin acoplamiento fuerte, lo que la hace simple, escalable y fácil de integrar desde cualquier plataforma.
+
+**3.3** Un endpoint es una dirección específica dentro de una API a la que puedes hacer una solicitud para obtener o enviar información. Piensa en la API como una gran casa, y cada endpoint es una habitación distinta: la cocina, el salón, el dormitorio… Cada una tiene un propósito único y contiene algo diferente.
+
+En el contexto de la API de Rick and Morty, la URL
+https://rickandmortyapi.com/api/character/2
+tiene como endpoint la parte que viene después del dominio y define exactamente qué recurso estás solicitando. En este caso, el endpoint es:
+
+/api/character/2
+
+Este endpoint indica que estás pidiendo el personaje con ID número 2 de la base de datos de la API. Al hacer una solicitud a esta dirección, esperarías recibir información específica sobre ese personaje, como su nombre ("Morty Smith"), estado ("Alive"), especie ("Human"), género, imagen, ubicación actual, episodios en los que aparece, y otros datos estructurados en formato JSON.
+
+En resumen: el endpoint es la “puerta precisa” que te lleva directamente al dato que necesitas dentro de la API.
+
+**3.4** Una herramienta como Postman o Thunder Client (la extensión de VS Code) sirve principalmente para probar y explorar APIs de forma sencilla y visual, sin necesidad de escribir código completo en una aplicación. Su función principal en el desarrollo de software es permitir a los programadores enviar solicitudes HTTP personalizadas (como GET, POST, PUT o DELETE) a endpoints de una API, ver la respuesta del servidor en tiempo real (generalmente en formato JSON), y depurar o validar el comportamiento de la API antes de integrarla en una aplicación real.
+
+Estas herramientas facilitan tareas como:
+
+- Verificar que un endpoint devuelve los datos correctos,
+- Probar cómo responde la API ante errores o datos inválidos,
+- Enviar encabezados (headers) o cuerpos (bodies) personalizados (por ejemplo, al crear un nuevo usuario),
+- Guardar y organizar colecciones de solicitudes para reutilizarlas,
+- Simular el flujo completo de una funcionalidad (como inicio de sesión, creación de recursos, etc.).
+
+En esencia, Postman y Thunder Client actúan como un “laboratorio de pruebas” para APIs: permiten interactuar con servicios web de forma rápida, segura y controlada, acelerando el desarrollo y reduciendo errores al integrar APIs en aplicaciones frontend o backend.
+
+**3.5** Códigos 100–199: Información
+Propósito general: Indican que la solicitud ha sido recibida y el proceso continúa. Son respuestas provisionales que preparan al cliente para lo que viene.
+¿Qué indican?: Que el servidor ha recibido parte de la solicitud y todo va bien hasta ahora, pero aún no ha terminado de procesarla.
+Ejemplo:
+
+100 Continue: El servidor ha recibido los encabezados de la solicitud y el cliente puede continuar enviando el cuerpo de la petición.
+
+Códigos 200–299: Éxito
+Propósito general: Significan que la solicitud del cliente se completó correctamente.
+¿Qué indican?: Que el servidor entendió la solicitud y la procesó sin problemas.
+Ejemplo:
+
+200 OK: La solicitud tuvo éxito. Es el código más común; por ejemplo, cuando se obtiene correctamente un recurso (como un personaje de la API de Rick and Morty).
+
+Códigos 300–399: Redirección
+Propósito general: Indican que el cliente debe tomar una acción adicional para completar la solicitud, generalmente acceder a una URL diferente.
+¿Qué indican?: Que el recurso solicitado ha cambiado de ubicación o existe en múltiples versiones.
+Ejemplo:
+
+301 Moved Permanently: El recurso ha sido movido de forma permanente a una nueva URL. El cliente debe usar la nueva dirección en el futuro.
+
+Códigos 400–499: Error del cliente
+Propósito general: Señalan que la solicitud del cliente tiene un error o no puede ser procesada.
+¿Qué indican?: Que el problema está del lado del cliente: URL mal escrita, permisos insuficientes, datos inválidos, etc.
+Ejemplo:
+
+404 Not Found: El servidor no pudo encontrar el recurso solicitado (por ejemplo, un endpoint que no existe).
+
+Códigos 500–599: Error del servidor
+Propósito general: Indican que el servidor encontró un error interno y no pudo completar la solicitud, a pesar de que la solicitud del cliente era válida.
+¿Qué indican?: Que el problema está en el lado del servidor: falla en la base de datos, código roto, sobrecarga, etc.
+Ejemplo:
+
+500 Internal Server Error: Error genérico del servidor. Algo salió mal en el backend, pero el servidor no puede dar más detalles por seguridad o porque no los tiene.
+
 
 ### Pregunta 4: Las Promesas (La solución elegante)
 
