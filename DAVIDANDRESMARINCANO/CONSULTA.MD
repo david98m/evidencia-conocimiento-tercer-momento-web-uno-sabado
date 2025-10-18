@@ -151,7 +151,30 @@ Ejemplo:
 
 **[ESPACIO PARA TU RESPUESTA 4]**
 
----
+**4.1** Una Promesa (Promise) en JavaScript es un objeto que representa la eventual finalización (o fallo) de una operación asíncrona y su valor resultante. Piensa en una promesa como una especie de “sobre sellado” que contiene un resultado que aún no está listo, pero que llegará en el futuro: o bien con la información esperada, o bien con un motivo por el que no se pudo obtener.
+
+Toda Promesa pasa por tres estados posibles, y solo puede transitar en una dirección: de pendiente a resuelta o rechazada, nunca al revés.
+
+- pending (pendiente):
+Este es el estado inicial de toda promesa, justo después de crearse. Significa que la operación asíncrona aún no ha terminado, ni con éxito ni con error. El “sobre” sigue sellado, y estamos esperando a que algo suceda.
+
+- fulfilled (cumplida o resuelta):
+Este estado indica que la operación asíncrona se completó con éxito. El “sobre” se abre y revela el valor esperado (por ejemplo, los datos de un usuario, una lista de personajes, etc.). En este momento, se ejecutan las funciones asociadas con .then() para manejar ese resultado.
+
+- rejected (rechazada):
+Este estado ocurre cuando la operación asíncrona falla por algún motivo (por ejemplo, no hay conexión a internet, el servidor responde con un error, o los datos son inválidos). En lugar del resultado esperado, la promesa contiene un objeto de error que explica qué salió mal. En este caso, se ejecutan las funciones asociadas con .catch() para manejar el problema.
+
+Una vez que una promesa pasa de pending a fulfilled o rejected, su estado ya no cambia nunca más: es inmutable. Esta característica garantiza que el resultado de una operación asíncrona sea predecible y que no se puedan generar efectos secundarios inesperados. Las promesas surgieron para resolver los problemas del Callback Hell y ofrecer una forma más clara, legible y encadenable de trabajar con código asíncrono.
+
+**4.2** Las Promesas resuelven el problema del "Callback Hell" al permitir que las operaciones asíncronas se encadenen de forma secuencial y plana, en lugar de anidarse una dentro de otra. En lugar de meter una función dentro de otra dentro de otra (creando la famosa “pirámide de la perdición”), las promesas usan una sintaxis lineal con métodos como .then(), .catch() y .finally(), lo que hace el código más legible, modular y fácil de mantener.
+
+El método .then() se usa para definir qué hacer cuando una promesa se cumple (fulfilled). Puedes encadenar varios .then() uno tras otro, y cada uno recibe el resultado del anterior, lo que permite transformar o procesar datos paso a paso sin anidamiento. Además, si desde un .then() devuelves otra promesa, el siguiente .then() esperará a que esa nueva promesa se resuelva, manteniendo el flujo ordenado.
+
+El método .catch() captura cualquier error que ocurra en cualquier parte de la cadena de promesas: ya sea que la promesa original sea rechazada (rejected) o que se lance un error dentro de un .then(). Esto centraliza el manejo de errores en un solo lugar, en lugar de tener que manejar errores en cada callback individual, como ocurría antes.
+
+Por último, .finally() se ejecuta siempre, sin importar si la promesa se cumplió o fue rechazada. Es ideal para tareas de limpieza, como ocultar un indicador de carga o cerrar una conexión, porque se ejecuta al final del flujo, independientemente del resultado.
+
+En conjunto, estos métodos transforman lo que antes era una pirámide caótica de callbacks en una secuencia clara y horizontal de pasos, donde el éxito, el error y la limpieza se manejan de forma estructurada, predecible y sin repetición innecesaria. Así, las promesas no solo evitan el Callback Hell, sino que también hacen que el código asíncrono se parezca más al código sincrónico en su lógica y legibilidad.
 
 ### Pregunta 5: Async/Await (Azúcar sintáctico)
 
