@@ -183,3 +183,76 @@ En conjunto, estos métodos transforman lo que antes era una pirámide caótica 
 * **5.3.** Tomando como base el código que creaste para la pregunta 4.3, reescríbelo utilizando la sintaxis `async/await` y un bloque `try...catch` para manejar tanto el caso de éxito como el de error.
 
 **[ESPACIO PARA TU RESPUESTA 5]**
+
+**5.1** Las palabras clave async y await son una sintaxis moderna en JavaScript que permite escribir código asíncrono como si fuera sincrónico, haciendo que sea más fácil de leer, escribir y mantener.
+
+La palabra async se coloca antes de una función y automáticamente la convierte en una función asíncrona, lo que significa que siempre devuelve una Promesa. Dentro de esa función, la palabra await se usa delante de una operación que devuelve una Promesa (como una llamada a una API), y pausa la ejecución de la función hasta que esa Promesa se resuelva o se rechace. Una vez resuelta, await devuelve directamente el valor resultante (sin necesidad de usar .then()).
+
+Este enfoque viene a mejorar la legibilidad y la estructura del código en comparación con el uso encadenado de .then() y .catch(). Aunque las Promesas ya resolvieron el Callback Hell, encadenar múltiples .then() aún puede volverse difícil de seguir, especialmente al mezclar lógica condicional, bucles o manejo de errores. Con async/await, el flujo del código se vuelve secuencial y lineal, como en el código sincrónico tradicional, lo que reduce la complejidad cognitiva.
+
+Además, el manejo de errores se simplifica: en lugar de usar .catch(), puedes usar un bloque try...catch estándar, el mismo que se usa en código sincrónico. Esto unifica la forma en que se manejan los errores en todo el lenguaje, evitando tener que recordar dos sistemas distintos (uno para código normal y otro para código asíncrono).
+
+En resumen, async/await no resuelve un problema nuevo, sino que refina la experiencia de trabajar con Promesas, eliminando el ruido sintáctico de los encadenamientos y permitiendo que el código asíncrono se lea de forma natural, paso a paso, como si nada estuviera esperando en segundo plano.
+
+**5.2** Decir que async/await es “azúcar sintáctico” sobre las Promesas significa que, en el fondo, no es algo nuevo ni diferente: sigue usando exactamente las mismas Promesas que ya existían en JavaScript. Lo único que hace async/await es envolver esa lógica en una forma más dulce, más fácil de leer y escribir —como si le pusieras azúcar a un medicamento para que sepa mejor, aunque el medicamento siga siendo el mismo.
+
+Imagina que tienes que armar un mueble. Con las Promesas y .then(), es como seguir instrucciones escritas en una sola oración larga y enredada:
+
+“Atornilla la pata, luego, cuando termines, coloca la tabla, y cuando eso esté listo, aprieta los tornillos laterales…” 
+
+Con async/await, es como tener las mismas instrucciones, pero ahora escritas paso a paso, en orden, como en una receta normal:
+
+Atornilla la pata.
+Coloca la tabla.
+Aprieta los tornillos laterales.
+El resultado final es el mismo mueble (o en código, el mismo comportamiento asíncrono), pero el proceso se siente más natural y menos confuso.
+
+Por eso se dice que es “azúcar sintáctico”: no cambia cómo funciona JavaScript por dentro, pero hace que escribir y entender código asíncrono sea mucho más cómodo, usando una estructura que ya conoces (como try...catch y un flujo secuencial), en lugar de encadenar funciones con .then() y .catch().
+
+
+**5.3**  *Profe no puedo observar el punto 4.3 del taller por ende voy a realizar un ejemplo  con lo investigado, si se necesita realizar algun cambio quedo atento y lo realizaré de ser necesario*
+
+El ejemplo simula una llamada a una API (como la de Rick and Morty) para obtener un personaje.
+
+Ejemplo con Promesas (.then() / .catch())
+
+fetch('https://rickandmortyapi.com/api/character/1')
+  .then(response => {
+    if (!response.ok) {
+      throw new Error('Error en la red');
+    }
+    return response.json();
+  })
+  .then(data => {
+    console.log('Personaje encontrado:', data.name);
+  })
+  .catch(error => {
+    console.error('No se pudo cargar el personaje:', error.message);
+  });
+
+
+  Mismo ejemplo reescrito con async/await y try...catch
+
+  async function obtenerPersonaje() {
+  try {
+    const response = await fetch('https://rickandmortyapi.com/api/character/1');
+    if (!response.ok) {
+      throw new Error('Error en la red');
+    }
+    const data = await response.json();
+    console.log('Personaje encontrado:', data.name);
+  } catch (error) {
+    console.error('No se pudo cargar el personaje:', error.message);
+  }
+}
+
+obtenerPersonaje();
+
+ ¿Qué cambia?
+
+Legibilidad: El código con async/await se lee de forma secuencial, como si fuera sincrónico.
+
+Manejo de errores: En lugar de un .catch() al final, usamos un bloque try...catch estándar, familiar para cualquier programador.
+
+Flujo lógico: Las operaciones ocurren en orden, sin encadenamientos, lo que facilita depurar, añadir condiciones o bucles si fuera necesario.
+
