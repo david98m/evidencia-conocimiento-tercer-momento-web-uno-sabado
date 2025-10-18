@@ -32,7 +32,38 @@ En este caso, nunca termina, así que nunca se desapila. El Call Stack se llena 
 
 **[ESPACIO PARA TU RESPUESTA 2]**
 
----
+**2.1** Un callback en JavaScript es una función que se pasa como argumento a otra función, no para ejecutarse de inmediato, sino para ser llamada más tarde, justo cuando algo haya terminado. Imagina que vas a la panadería y pides un pan que aún está en el horno; en lugar de quedarte parado esperando, le dices al panadero: “Cuando esté listo, me avisas”, y te vas a hacer otras cosas. Ese “me avisas” es el callback: una especie de promesa de que, en el momento adecuado, se hará algo. Principalmente, los callbacks se usaban en el contexto asíncrono —es decir, cuando el código necesita manejar tareas que no terminan al instante, como esperar una respuesta de internet, cargar un archivo o programar un retraso— para poder seguir ejecutando el resto del programa sin quedarse atascado, y luego reaccionar en el momento preciso en que la tarea lenta finalmente terminara. Así, el callback actuaba como el puente entre lo que se pide y lo que se hace después, permitiendo que JavaScript, a pesar de solo poder hacer una cosa a la vez, pudiera lidiar con el mundo real, donde muchas cosas toman tiempo.
+
+**2.2** El Callback Hell —también conocido como "Pyramid of Doom" (pirámide de la perdición)— es un patrón problemático que surge cuando se encadenan múltiples operaciones asíncronas usando callbacks anidados. Cada nueva operación depende del resultado de la anterior, lo que obliga a meter una función dentro de otra, y esa dentro de otra más, creando una estructura en forma de pirámide que se va inclinando cada vez más hacia la derecha.
+
+Ejemplo de código que ilustra el Callback Hell:
+
+obtenerUsuario(id, function(usuario) {
+  obtenerPerfil(usuario, function(perfil) {
+    obtenerConfiguracion(perfil, function(config) {
+      aplicarTema(config.tema, function(resultado) {
+        guardarPreferencias(resultado, function(confirmacion) {
+          console.log("¡Todo listo!", confirmacion);
+        });
+      });
+    });
+  });
+});
+
+
+¿Por qué es problemático?
+
+Esta estructura es difícil de leer, entender y mantener por varias razones:
+
+*1* Poca legibilidad: El código se vuelve visualmente caótico. A simple vista, no es fácil distinguir cuántas operaciones hay, en qué orden ocurren o dónde termina cada una.
+
+*2* Dificultad para depurar: Si algo falla en el quinto nivel, rastrear el error requiere navegar capa por capa, como desenredar cables enredados.
+
+*3* Complicado de modificar: Añadir, quitar o reordenar una operación implica tocar múltiples niveles de anidación, lo que aumenta el riesgo de introducir errores.
+
+*4* Manejo deficiente de errores: Cada callback necesita su propia lógica de error, y si no se manejan todos, un fallo en cualquier paso puede pasar desapercibido o romper todo el flujo sin control.
+
+En esencia, el Callback Hell convierte lo que debería ser una secuencia lógica de pasos en un laberinto de funciones, dificultando la evolución del código a medida que el proyecto crece. Por eso, con el tiempo, la comunidad de JavaScript adoptó alternativas más limpias, como las Promesas y la sintaxis async/await, que permiten escribir código asíncrono de forma secuencial, clara y mantenible.
 
 ### Pregunta 3: El Mundo de las APIs 
 
